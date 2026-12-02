@@ -2,144 +2,156 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-struct Node {
-    int key;
-    Node *left, *right;
+struct Node
+{
+  int key;
+  Node *left, *right;
 
-    Node(int x) {
-        key = x;
-        left = right = NULL;
-    }
+  Node(int x)
+  {
+    key = x;
+    left = right = NULL;
+  }
 };
 
 // Merge two skew heaps
-Node* merge(Node* a, Node* b) {
-    if (a == NULL)
-        return b;
+Node *merge(Node *a, Node *b)
+{
+  if (a == NULL)
+    return b;
 
-    if (b == NULL)
-        return a;
-
-    // Keep the smaller root as the main root
-    if (a->key > b->key)
-        swap(a, b);
-
-    // Merge the right subtree with the other heap
-    a->right = merge(a->right, b);
-
-    // Swap left and right children
-    swap(a->left, a->right);
-
+  if (b == NULL)
     return a;
+
+  // Keep the smaller root as the main root
+  if (a->key > b->key)
+    swap(a, b);
+
+  // Merge the right subtree with the other heap
+  a->right = merge(a->right, b);
+
+  // Swap left and right children
+  swap(a->left, a->right);
+
+  return a;
 }
 
 // Insert a new element
-Node* insert(Node* root, int x) {
-    Node* node = new Node(x);
-    return merge(root, node);
+Node *insert(Node *root, int x)
+{
+  Node *node = new Node(x);
+  return merge(root, node);
 }
 
 // Get minimum element
-int getMin(Node* root) {
-    if (root == NULL)
-        return -1;
+int getMin(Node *root)
+{
+  if (root == NULL)
+    return -1;
 
-    return root->key;
+  return root->key;
 }
 
 // Delete minimum element
-Node* deleteMin(Node* root) {
-    if (root == NULL)
-        return NULL;
+Node *deleteMin(Node *root)
+{
+  if (root == NULL)
+    return NULL;
 
-    Node* leftHeap = root->left;
-    Node* rightHeap = root->right;
+  Node *leftHeap = root->left;
+  Node *rightHeap = root->right;
 
-    delete root;
+  delete root;
 
-    return merge(leftHeap, rightHeap);
+  return merge(leftHeap, rightHeap);
 }
 
 // Build skew heap from an array
-Node* buildHeap(vector<int>& a) {
-    Node* root = NULL;
+Node *buildHeap(vector<int> &a)
+{
+  Node *root = NULL;
 
-    for (int x : a)
-        root = insert(root, x);
+  for (int x : a)
+    root = insert(root, x);
 
-    return root;
+  return root;
 }
 
 // Level order traversal
-void levelOrder(Node* root) {
-    if (root == NULL) {
-        cout << "Heap is empty\n";
-        return;
-    }
+void levelOrder(Node *root)
+{
+  if (root == NULL)
+  {
+    cout << "Heap is empty\n";
+    return;
+  }
 
-    queue<Node*> q;
-    q.push(root);
+  queue<Node *> q;
+  q.push(root);
 
-    while (!q.empty()) {
-        Node* curr = q.front();
-        q.pop();
+  while (!q.empty())
+  {
+    Node *curr = q.front();
+    q.pop();
 
-        cout << curr->key << " ";
+    cout << curr->key << " ";
 
-        if (curr->left)
-            q.push(curr->left);
+    if (curr->left)
+      q.push(curr->left);
 
-        if (curr->right)
-            q.push(curr->right);
-    }
+    if (curr->right)
+      q.push(curr->right);
+  }
 
-    cout << "\n";
+  cout << "\n";
 }
 
 // Inorder traversal
-void inorder(Node* root) {
-    if (root == NULL)
-        return;
+void inorder(Node *root)
+{
+  if (root == NULL)
+    return;
 
-    inorder(root->left);
-    cout << root->key << " ";
-    inorder(root->right);
+  inorder(root->left);
+  cout << root->key << " ";
+  inorder(root->right);
 }
 
-int main() {
-    int n;
-    cin >> n;
+int main()
+{
+  int n;
+  cin >> n;
 
-    vector<int> a(n);
+  vector<int> a(n);
 
-    for (int i = 0; i < n; i++)
-        cin >> a[i];
+  for (int i = 0; i < n; i++)
+    cin >> a[i];
 
-    // Build skew heap
-    Node* root = buildHeap(a);
+  // Build skew heap
+  Node *root = buildHeap(a);
 
-    cout << "Skew Heap: ";
-    levelOrder(root);
+  cout << "Skew Heap: ";
+  levelOrder(root);
 
-    // Find minimum
-    cout << "Minimum: " << getMin(root) << "\n";
+  // Find minimum
+  cout << "Minimum: " << getMin(root) << "\n";
 
-    // Insert a new element
-    int x;
-    cin >> x;
+  // Insert a new element
+  int x;
+  cin >> x;
 
-    root = insert(root, x);
+  root = insert(root, x);
 
-    cout << "After insertion: ";
-    levelOrder(root);
+  cout << "After insertion: ";
+  levelOrder(root);
 
-    // Delete minimum
-    root = deleteMin(root);
+  // Delete minimum
+  root = deleteMin(root);
 
-    cout << "After deleting minimum: ";
-    levelOrder(root);
+  cout << "After deleting minimum: ";
+  levelOrder(root);
 
-    return 0;
+  return 0;
 }
 
 /*
